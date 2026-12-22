@@ -53,6 +53,16 @@ if(MM_EXT_VOICE2_WITH_METAMOD)
         "${HL2SDK_ROOT}/thirdparty/protobuf-3.21.8/src"
         "${CMAKE_CURRENT_SOURCE_DIR}/deps/proto_gen"
     )
+    target_sources(voice2 PRIVATE
+        "${HL2SDK_ROOT}/tier1/convar.cpp"
+        "${HL2SDK_ROOT}/interfaces/interfaces.cpp"
+    )
+    if(WIN32)
+        target_link_libraries(voice2 PRIVATE
+            "${HL2SDK_ROOT}/lib/public/win64/tier0.lib"
+            "${HL2SDK_ROOT}/lib/public/win64/interfaces.lib"
+        )
+    endif()
 endif()
 
 if(BUILD_TESTING)
