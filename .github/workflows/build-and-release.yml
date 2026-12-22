@@ -59,22 +59,22 @@ jobs:
           git clone --depth 1 --branch cs2 https://github.com/alliedmodders/hl2sdk.git deps/hl2sdk-cs2
 
           if [ "$RUNNER_OS" = "Windows" ]; then
-            PROTOC="deps/hl2sdk-cs2/devtools/bin/win64/protoc.exe"
+            PROTOC=$(find deps/hl2sdk-cs2 -maxdepth 5 -name 'protoc.exe' | head -n 1)
           else
-            PROTOC="deps/hl2sdk-cs2/devtools/bin/linux/protoc"
-            chmod +x "$PROTOC" || true
+            PROTOC=$(find deps/hl2sdk-cs2 -maxdepth 5 -name 'protoc' -type f | head -n 1)
+            [ -n "$PROTOC" ] && chmod +x "$PROTOC" || true
           fi
 
-          if [ -x "$PROTOC" ] || [ -f "$PROTOC" ]; then
-            "$PROTOC" \
-              -I deps/hl2sdk-cs2/common \
-              -I deps/hl2sdk-cs2/thirdparty/protobuf-3.21.8/src \
-              --cpp_out=deps/proto_gen \
-              deps/hl2sdk-cs2/common/network_connection.proto
-          else
-            echo "protoc not found at $PROTOC"
+          if [ -z "$PROTOC" ]; then
+            echo "protoc not found in deps/hl2sdk-cs2"
             exit 1
           fi
+          echo "Using protoc: $PROTOC"
+          "$PROTOC" \
+            -I deps/hl2sdk-cs2/common \
+            -I deps/hl2sdk-cs2/thirdparty/protobuf-3.21.8/src \
+            --cpp_out=deps/proto_gen \
+            deps/hl2sdk-cs2/common/network_connection.proto
 
       - name: Configure CMake
         run: cmake -S . -B build ${{ matrix.cmake_args }} -DMM_EXT_VOICE2_WITH_METAMOD=ON -DMMSOURCE_ROOT="${{ github.workspace }}/deps/metamod-source" -DHL2SDK_ROOT="${{ github.workspace }}/deps/hl2sdk-cs2"
