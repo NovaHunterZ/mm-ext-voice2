@@ -55,7 +55,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p deps deps/proto_gen
-          git clone --depth 1 --branch master https://github.com/alliedmodders/metamod-source.git deps/metamod-source
+          git clone --depth 1 --recurse-submodules --shallow-submodules --branch master https://github.com/alliedmodders/metamod-source.git deps/metamod-source
           git clone --depth 1 --branch cs2 https://github.com/alliedmodders/hl2sdk.git deps/hl2sdk-cs2
 
           if [ "$RUNNER_OS" = "Windows" ]; then

@@ -42,6 +42,8 @@ if(MM_EXT_VOICE2_WITH_METAMOD)
     target_include_directories(voice2 PRIVATE
         "${MMSOURCE_ROOT}/core"
         "${MMSOURCE_ROOT}/core/sourcehook"
+        "${MMSOURCE_ROOT}/third_party/khook/include"
+        "${MMSOURCE_ROOT}/third_party/amtl"
         "${HL2SDK_ROOT}/public"
         "${HL2SDK_ROOT}/public/engine"
         "${HL2SDK_ROOT}/public/tier0"
