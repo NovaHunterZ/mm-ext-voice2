@@ -1,0 +1,17 @@
+build/
+dist/
+out/
+ref/
+deps/
+*.dll
+*.so
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.ilk
+*.log
+.cache/
+compile_commands.json
+scripts/*

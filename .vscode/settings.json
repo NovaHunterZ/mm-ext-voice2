@@ -1,0 +1,24 @@
+{
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {},
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.eol": "\n",
+  "C_Cpp.default.cppStandard": "c++20",
+  "C_Cpp.default.cStandard": "c17",
+  "C_Cpp.default.intelliSenseMode": "msvc-x64",
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "search.exclude": {
+    "**/build": true,
+    "**/dist": true,
+    "**/ref": true,
+    "**/deps": true,
+    "**/.git": true
+  },
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/dist/**": true,
+    "**/ref/**": true,
+    "**/deps/**": true
+  }
+}

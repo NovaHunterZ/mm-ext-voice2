@@ -1,0 +1,5 @@
+"Metamod Plugin"
+{
+	"alias"	"voice2"
+	"file"	"addons/voice2/bin/voice2"
+}
