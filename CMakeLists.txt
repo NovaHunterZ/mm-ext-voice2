@@ -33,9 +33,10 @@ if(MM_EXT_VOICE2_WITH_METAMOD)
     endif()
     target_compile_definitions(voice2 PRIVATE
         MM_EXT_VOICE2_WITH_METAMOD
-        SE_CS2
         PLATFORM_64BITS
-        COMPILER_GCC
+        SOURCE_ENGINE=SE_CS2
+        $<$<PLATFORM_ID:Windows>:WIN32 _WIN32 _WINDOWS COMPILER_MSVC>
+        $<$<PLATFORM_ID:Linux>:POSIX LINUX _LINUX GNUC COMPILER_GCC>
     )
     target_include_directories(voice2 PRIVATE
         "${MMSOURCE_ROOT}/core"
