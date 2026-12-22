@@ -37,7 +37,7 @@ if(MM_EXT_VOICE2_WITH_METAMOD)
         PLATFORM_64BITS
         SOURCE_ENGINE=24
         $<$<PLATFORM_ID:Windows>:WIN32 _WIN32 _WINDOWS COMPILER_MSVC>
-        $<$<PLATFORM_ID:Linux>:POSIX LINUX _LINUX GNUC COMPILER_GCC>
+        $<$<PLATFORM_ID:Linux>:POSIX LINUX _LINUX GNUC COMPILER_GCC stricmp=strcasecmp _stricmp=strcasecmp>
     )
     target_include_directories(voice2 PRIVATE
         "${MMSOURCE_ROOT}/core"
