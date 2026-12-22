@@ -47,6 +47,8 @@ if(MM_EXT_VOICE2_WITH_METAMOD)
         "${HL2SDK_ROOT}/public/tier1"
         "${HL2SDK_ROOT}/public/mathlib"
         "${HL2SDK_ROOT}/common"
+        "${HL2SDK_ROOT}/thirdparty/protobuf-3.21.8/src"
+        "${CMAKE_CURRENT_SOURCE_DIR}/deps/proto_gen"
     )
 endif()
 
