@@ -33,6 +33,7 @@ if(MM_EXT_VOICE2_WITH_METAMOD)
     endif()
     target_compile_definitions(voice2 PRIVATE
         MM_EXT_VOICE2_WITH_METAMOD
+        META_IS_SOURCE2
         PLATFORM_64BITS
         SOURCE_ENGINE=24
         $<$<PLATFORM_ID:Windows>:WIN32 _WIN32 _WINDOWS COMPILER_MSVC>
