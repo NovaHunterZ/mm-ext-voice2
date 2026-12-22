@@ -12,6 +12,7 @@ add_library(voice_core STATIC
     src/ringbuffer.cpp
     src/tcp_server.cpp
 )
+set_target_properties(voice_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(voice_core PUBLIC src)
 if(WIN32)
     target_link_libraries(voice_core PUBLIC ws2_32)
