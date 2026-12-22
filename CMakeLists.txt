@@ -6,6 +6,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(BUILD_TESTING "Build standalone unit tests" ON)
+option(MM_EXT_VOICE2_WITH_METAMOD "Build against Metamod:Source and hl2sdk (cs2)" OFF)
+set(MMSOURCE_ROOT "" CACHE PATH "Path to metamod-source")
+set(HL2SDK_ROOT "" CACHE PATH "Path to hl2sdk (cs2)")
 
 add_library(voice_core STATIC
     src/config.cpp
@@ -23,6 +26,28 @@ add_library(voice2 SHARED
 )
 set_target_properties(voice2 PROPERTIES PREFIX "")
 target_link_libraries(voice2 PRIVATE voice_core)
+
+if(MM_EXT_VOICE2_WITH_METAMOD)
+    if(NOT MMSOURCE_ROOT OR NOT HL2SDK_ROOT)
+        message(FATAL_ERROR "MMSOURCE_ROOT and HL2SDK_ROOT must be set when MM_EXT_VOICE2_WITH_METAMOD=ON")
+    endif()
+    target_compile_definitions(voice2 PRIVATE
+        MM_EXT_VOICE2_WITH_METAMOD
+        SE_CS2
+        PLATFORM_64BITS
+        COMPILER_GCC
+    )
+    target_include_directories(voice2 PRIVATE
+        "${MMSOURCE_ROOT}/core"
+        "${MMSOURCE_ROOT}/core/sourcehook"
+        "${HL2SDK_ROOT}/public"
+        "${HL2SDK_ROOT}/public/engine"
+        "${HL2SDK_ROOT}/public/tier0"
+        "${HL2SDK_ROOT}/public/tier1"
+        "${HL2SDK_ROOT}/public/mathlib"
+        "${HL2SDK_ROOT}/common"
+    )
+endif()
 
 if(BUILD_TESTING)
     enable_testing()

@@ -51,8 +51,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build g++
 
+      - name: Checkout Metamod:Source and hl2sdk (cs2)
+        shell: bash
+        run: |
+          mkdir -p deps
+          git clone --depth 1 --branch master https://github.com/alliedmodders/metamod-source.git deps/metamod-source
+          git clone --depth 1 --branch cs2 https://github.com/alliedmodders/hl2sdk.git deps/hl2sdk-cs2
+
       - name: Configure CMake
-        run: cmake -S . -B build ${{ matrix.cmake_args }}
+        run: cmake -S . -B build ${{ matrix.cmake_args }} -DMM_EXT_VOICE2_WITH_METAMOD=ON -DMMSOURCE_ROOT="${{ github.workspace }}/deps/metamod-source" -DHL2SDK_ROOT="${{ github.workspace }}/deps/hl2sdk-cs2"
 
       - name: Build (Release)
         run: cmake --build build --config Release
