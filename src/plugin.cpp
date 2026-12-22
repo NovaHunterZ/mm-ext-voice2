@@ -85,4 +85,13 @@ MM_VOICE_EXPORT const char* MMVoice_URL() { return PLUGIN_URL; }
 MM_VOICE_EXPORT const char* MMVoice_License() { return PLUGIN_LICENSE; }
 MM_VOICE_EXPORT const char* MMVoice_Version() { return PLUGIN_FULL_VERSION; }
 MM_VOICE_EXPORT const char* MMVoice_LogTag() { return PLUGIN_LOGTAG; }
+
+#ifndef MM_EXT_VOICE2_WITH_METAMOD
+MM_VOICE_EXPORT void* CreateInterface(const char* /*name*/, int* return_code)
+{
+	if (return_code)
+		*return_code = 1;
+	return nullptr;
+}
+#endif
 }
